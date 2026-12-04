@@ -1,0 +1,16 @@
+name: New Playbook Item / Suggestion
+description: Propose a new multi-model rule, skill, or refinement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / workflow pain point
+      description: What recurring multi-model collaboration issue does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed rule + skill outline
+      description: Briefly describe the compact rule boundary and what extra guidance belongs in the standalone skill.
