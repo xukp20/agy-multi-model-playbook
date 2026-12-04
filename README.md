@@ -70,12 +70,12 @@ This repository packages practical, compact playbooks for these recurring multi-
 
 ## Rule Snippet vs Standalone Skill
 
-Both forms express the same principles and stay intentionally concise — pick whichever fits your context budget (or combine them):
+Both forms express the same principles and stay intentionally concise. **Pick one form per module rather than enabling both at the same time** — keeping a rule always-on in `GEMINI.md` while also installing the matching skill can cause the agent to make an extra `SKILL.md` read for guidance it already has in context.
 
 | Form | Best For | Length & Behavior |
 | --- | --- | --- |
-| **Rule Snippet (`rules/`)** | Global `~/.gemini/GEMINI.md` or workspace `AGENTS.md` | ~18–25 lines; always active with minimal token overhead |
-| **Standalone Skill (`skills/`)** | On-demand loading in `~/.gemini/config/skills/` | Single compact `SKILL.md` (~50–70 lines) adding a quick table, brief guardrails, and concrete before/after examples |
+| **Rule Snippet (`rules/`)** | Heavy daily multi-model users (`~/.gemini/GEMINI.md` or `AGENTS.md`) | ~15–20 lines; always active with minimal token overhead and zero extra tool calls |
+| **Standalone Skill (`skills/`)** | Occasional use or keeping global rules minimal (`~/.gemini/config/skills/`) | Single compact `SKILL.md` (~35–50 lines) loaded on demand, with tables and before/after examples |
 
 ---
 
