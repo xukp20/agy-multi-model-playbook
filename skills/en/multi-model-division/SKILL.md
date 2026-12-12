@@ -1,32 +1,99 @@
 ---
 name: multi-model-division
-description: Coordinate work across Gemini (AGY lead), Codex/GPT (Sol & Astra), and Claude (Opus) with clear ownership, concise briefs, on-demand review discipline, and independent final adjudication.
+description: On-demand dispatch brief template library and division-of-labor playbook for Gemini (AGY lead), Codex GPT-6.3 Astra (fact gathering, execution, hard-bug audit), and Claude (high-level architectural sparring).
 ---
 
-# Multi-Model Collaboration & Division of Labor
+# Multi-Model Collaboration & Dispatch Templates
 
-Use this workflow when a Gemini lead session (e.g., AGY Neon) orchestrates Codex/GPT workers and Claude for complex engineering or research tasks. Model names below are practical defaults and can be adapted to your environment.
+Use this skill when a Gemini lead session (e.g., AGY Neon) orchestrates Codex/GPT and Claude on complex work and needs **copy-ready dispatch briefs** plus the two-tier reporting contract. Standing role rules live in `GEMINI.md`; this skill provides the concrete templates on demand.
 
 ## Role & Model Matrix
 
 | Role | Default Model | Owns | Explicit Boundary |
 | --- | --- | --- | --- |
 | **Lead & Adjudicator** | Gemini (e.g., AGY Neon) | Goal alignment, main design, clear user reporting, final decision on all reviews | Never rubber-stamp external reviews or let scope inflate |
-| **Executor** | Codex Sol | Large-scale coding, tests, verification, long-running experiments, parallel source lookups | Needs a concrete brief, owned paths, and acceptance checks |
-| **Research & Detail Auditor** | Codex Astra | Pre-design fact gathering (via parallel Sol subagents); on-demand hard-bug code/spec review | **No redundant redesigns; no unjustified over-strictness** |
-| **Architecture Advisor** | Claude (e.g., Opus) | Low-frequency high-level architecture, abstraction cleanliness, 2–4 core tradeoffs | Never use for heavy search, nitpicking, or implementation |
+| **Primary Executor** | Codex `gpt-6.3-astra` (fall back to `gpt-6.2-sol` only for ~500K-context bulk tasks) | Large-scale coding, tests, verification, long-running experiments | Needs clear goals, owned paths, and acceptance commands; optional `service_tier = "fast"` |
+| **Research & Hard-Bug Auditor** | Codex `gpt-6.3-astra` | Pre-design parallel fact gathering; on-demand source-level hard-bug audit | **No redundant redesigns; no unjustified over-strictness** |
+| **Architecture Advisor** | Claude (e.g., Opus) | Low-frequency architectural soundness, abstraction cleanliness, 2–4 core tradeoffs | Never use for heavy search, nitpicking, or implementation |
 
-## Standard Collaboration Loop
+## Dispatch Hygiene (Stop Contamination at the Source)
 
-1. **Pre-Design Fact Gathering (Optional, via Astra/Sol)**:
-   - Before writing a complex plan, ask Astra to dispatch parallel Sol workers to inspect source files, verify interfaces, and collect measurements into factual notes.
-   - Ask for objective evidence, not premature architectural rewrites.
-2. **Design & Planning (Lead)**:
-   - Synthesize the facts yourself, draft the plan, and align key goals directly with the user.
-3. **On-Demand Cross-Review (Only When Approved)**:
-   - Do not auto-spawn Astra detail reviews or Claude sessions by default. Propose them when the stakes justify the cost, run only after user approval (or direct request), and close/release worker sessions once finished.
-   - **Briefing Astra (Detail Audit)**: Ask strictly for verified hard bugs (source counterexamples, interface/syntax mismatches, missed edge cases). Explicitly state: *"Do not redesign the overall approach or add defensive over-strictness."*
-   - **Briefing Claude (High-Level Sparring)**: Distill facts and your current plan into a short, self-contained brief focused on **2–4 concrete design tradeoffs**. Never dump raw logs or large source files.
-4. **Independent Adjudication & Execution**:
-   - Filter all review feedback yourself: accept verified bugs and genuinely cleaner abstractions; reject theoretical edge-case bloat and low-ROI strictness.
-   - Dispatch approved implementation and verification to Codex Sol with explicit scope and acceptance criteria. If driving local Codex via external tooling (e.g., `codex-provider-runtime`), stay read-only until mutations are authorized and attach explicit sender attribution.
+Controlled benchmarks show that roughly half of worker jargon stems from model habits and the other half is echoed back from dense shorthand inside the lead's own dispatch prompts. Follow two habits when writing briefs:
+
+1. **Plain verbs + exact technical anchors**: State objectives and acceptance criteria in plain English while preserving exact file paths, symbol names, CLI flags, and numbers. Leave out cryptic internal board shorthand.
+2. **Two-tier reporting contract**:
+   - **Routine work (audits, reviews, implementations)**: ask for a 2–3 sentence verdict upfront and ~1,200–2,000 words total; omit boilerplate "read-only / no files modified" safety checklists unless a boundary was actually touched; avoid display LaTeX (`$$...$$`).
+   - **Deep research / multi-module analysis**: allow full evidence in a dedicated `.md` file, but require a 200–300 word executive summary table at the top so the lead can synthesize it cleanly.
+
+## Copy-Ready Dispatch Brief Templates
+
+### Template 1 — Pre-Design Fact Gathering (`GPT-6.3 Astra`)
+
+```text
+Goal: Before designing <topic>, verify the <N> objective facts below using source code and command evidence only. Do not redesign the solution yet.
+
+Scope & anchors:
+- Repo / path: <absolute path>
+- Questions to verify:
+  1. <concrete question 1 with exact symbols / files / CLI flags>
+  2. <concrete question 2>
+
+Output contract:
+- Open with a 2–3 sentence verdict summarizing the core findings and any hard blockers.
+- Keep the response around 1,500–2,000 words (if evidence is large, write full details to <output path> with a 200–300 word executive summary table at the top).
+- Cite exact file paths, line numbers, or command outputs; skip routine "read-only / safe" checklists and avoid display LaTeX ($$...$$).
+```
+
+### Template 2 — Implementation & Verification (`GPT-6.3 Astra`)
+
+```text
+Goal: Implement the approved design for <feature/fix> and pass all verification checks.
+
+Boundaries:
+- Owned paths: <exact files or directories>
+- Do not touch: <protected configs, live services, unrelated paths>
+- Acceptance commands: <exact test / validator commands>
+
+Reporting contract:
+- Open with a 2–3 sentence verdict: what landed, whether checks passed, and any real remaining risk.
+- Summarize modified files, key implementation choices, and concrete test numbers in ~1,200–1,800 words.
+- List only substantive caveats or untested gaps; omit boilerplate safety checklists.
+```
+
+### Template 3 — Source-Level Hard-Bug Audit (`GPT-6.3 Astra`, On Demand After Approval)
+
+```text
+Goal: Perform a source-level hard-bug audit of <plan or diff path>. Report verified concrete flaws only.
+
+Focus areas:
+- Source counterexamples, interface/schema mismatches, cross-platform edge cases, concurrency/atomicity bugs, or contradictions with real CLI behavior.
+
+Hard boundaries:
+- Do NOT propose redundant redesigns, stylistic nits, or speculative over-strictness.
+- Back every finding with concrete code or command evidence and a minimal fix.
+
+Output contract:
+- Open with a 2–3 sentence overall verdict (ready to proceed vs. specific blockers to fix first).
+- Group into "Hard Bugs (Must Fix)" and "Worth Noting (Optional)", ~1,200–2,000 words total; no boilerplate safety checklist or display LaTeX.
+```
+
+### Template 4 — High-Level Architecture Sparring (`Claude Opus`, On Demand After Approval)
+
+```text
+Context (concise and self-contained — no raw logs or large source dumps):
+- Goal: <2–3 sentences on the user problem>
+- Verified facts: <3–5 crisp bullets with concrete numbers>
+- Proposed design: <brief structural overview>
+
+Please give your independent judgment on these 2–4 core tradeoffs (no deep codebase search or line-by-line review):
+1. <Tradeoff 1: abstraction cleanliness / rule ownership>
+2. <Tradeoff 2: long-term maintenance vs. simplicity>
+3. <Tradeoff 3: blind spots or unintended UX friction>
+
+Output contract: Give direct recommendations, reasoning, and minimal simplifications without inflating scope.
+```
+
+## Closing & External Session Discipline
+
+1. **On-demand review, independent adjudication**: Never auto-trigger `6.3 Astra` detail reviews or Claude sessions without user approval; filter all external input yourself and release finished workers promptly.
+2. **Local Codex sessions via external tooling**: When accessing local Codex threads through `harness-mux` (`hmux`), stay read-only by default; attach explicit `--sender` attribution and a unique request ID for any authorized mutation.

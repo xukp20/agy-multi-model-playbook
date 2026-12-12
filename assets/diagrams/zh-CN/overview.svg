@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 364" width="960" height="364" role="img" aria-label="AGY Multi-Model Playbook 协作全景图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 376" width="960" height="376" role="img" aria-label="AGY Multi-Model Playbook 协作全景图">
   <defs>
     <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
@@ -14,12 +14,12 @@
     </marker>
   </defs>
 
-  <rect x="0" y="0" width="960" height="364" rx="16" fill="#0f172a"/>
-  <rect x="1" y="1" width="958" height="362" rx="15" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <rect x="0" y="0" width="960" height="376" rx="16" fill="#0f172a"/>
+  <rect x="1" y="1" width="958" height="374" rx="15" fill="none" stroke="#1e293b" stroke-width="2"/>
 
   <!-- Header -->
-  <text x="32" y="38" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="18" font-weight="700">agy-multi-model-playbook</text>
-  <text x="278" y="38" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="13">跨模型协作分工（multi-model-division）+ 汇报风格防火墙（clean-voice-reporting）</text>
+  <text x="32" y="38" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="18" font-weight="700">agy-multi-model-playbook v0.2</text>
+  <text x="308" y="38" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="13">四层防污染协同：Codex 源头 + 派单契约 + AGY 近因 Hook + 按需 Skill</text>
   <line x1="28" y1="54" x2="932" y2="54" stroke="#1e293b" stroke-width="1"/>
 
   <!-- Left Column: User + Clean-Voice Firewall -->
@@ -29,48 +29,51 @@
 
   <line x1="153" y1="146" x2="153" y2="178" stroke="#fbbf24" stroke-width="2" marker-start="url(#arrow-amber)" marker-end="url(#arrow-amber)"/>
 
-  <rect x="28" y="182" width="250" height="136" rx="12" fill="#1c1917" stroke="#f59e0b" stroke-width="1.5"/>
-  <rect x="44" y="196" width="160" height="22" rx="6" fill="#78350f"/>
-  <text x="54" y="211" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">clean-voice-reporting</text>
-  <text x="44" y="238" fill="#fef3c7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="13" font-weight="700">防 GPT 风格污染防火墙</text>
-  <text x="44" y="260" fill="#d6d3d1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 拦截电报压缩、单字黑话与平铺直叙</text>
-  <text x="44" y="280" fill="#d6d3d1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 结论先行，交代清楚来龙去脉与数字</text>
-  <text x="44" y="300" fill="#d6d3d1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 保护 Gemini 原本自然、朴实的语感</text>
+  <rect x="28" y="182" width="250" height="148" rx="12" fill="#1c1917" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="44" y="196" width="212" height="22" rx="6" fill="#78350f"/>
+  <text x="54" y="211" fill="#fde68a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">clean-voice + recency hook</text>
+  <text x="44" y="238" fill="#fef3c7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="13" font-weight="700">近因守护 + 汇报防火墙</text>
+  <text x="44" y="260" fill="#d6d3d1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 读完外部日志后每轮仅提醒 1 次</text>
+  <text x="44" y="280" fill="#d6d3d1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 剥离防御免责、黑话与块级公式</text>
+  <text x="44" y="300" fill="#d6d3d1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 结论先行，保住自然朴实的语感</text>
+  <text x="44" y="320" fill="#fcd34d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11">• 对外周报/帖子再按需开 Skill 精修</text>
 
   <!-- Arrow Left <-> Center -->
-  <line x1="280" y1="248" x2="314" y2="248" stroke="#60a5fa" stroke-width="2" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <line x1="280" y1="254" x2="314" y2="254" stroke="#60a5fa" stroke-width="2" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
 
   <!-- Center Column: Lead Orchestrator -->
-  <rect x="316" y="72" width="286" height="246" rx="12" fill="#0c1b33" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="316" y="72" width="286" height="258" rx="12" fill="#0c1b33" stroke="#3b82f6" stroke-width="2"/>
   <rect x="334" y="88" width="152" height="22" rx="6" fill="#1e3a8a"/>
   <text x="344" y="103" fill="#bfdbfe" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">multi-model-division</text>
   <text x="334" y="132" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="16" font-weight="700">主控：Gemini（AGY Neon）</text>
   <text x="334" y="154" fill="#93c5fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="12" font-weight="600">总控规划 · 独立裁决 · 信息翻译</text>
   <line x1="334" y1="168" x2="584" y2="168" stroke="#1e3a8a" stroke-width="1"/>
   <text x="334" y="192" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="12">• 需求对齐与核心方案主笔</text>
-  <text x="334" y="216" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="12">• 派单前先浓缩上下文与明确约束</text>
-  <text x="334" y="240" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="12">• 对外部审阅意见独立筛选与拍板</text>
-  <text x="334" y="264" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="12">• 拒绝不必要的过度严格化与膨胀</text>
-  <text x="334" y="288" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="12">• 消化后台日志后用自然人话汇报</text>
+  <text x="334" y="216" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="12">• 派单用大白话动词 + 精确技术锚点</text>
+  <text x="334" y="240" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="12">• 分层约定常规短报与深度摘要表</text>
+  <text x="334" y="264" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="12">• 对外部审阅独立裁决，挡掉膨胀</text>
+  <text x="334" y="288" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="12">• 消化上游素材后用自然人话汇报</text>
+  <text x="334" y="312" fill="#93c5fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11">• 常驻规则 + Hook + 模板库各司其职</text>
 
   <!-- Arrows Center <-> Right -->
-  <line x1="604" y1="130" x2="642" y2="130" stroke="#2dd4bf" stroke-width="2" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
-  <line x1="604" y1="260" x2="642" y2="260" stroke="#a78bfa" stroke-width="2" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)"/>
+  <line x1="604" y1="134" x2="642" y2="134" stroke="#2dd4bf" stroke-width="2" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+  <line x1="604" y1="268" x2="642" y2="268" stroke="#a78bfa" stroke-width="2" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)"/>
 
   <!-- Right Top: Codex / GPT -->
-  <rect x="644" y="72" width="288" height="116" rx="12" fill="#072227" stroke="#14b8a6" stroke-width="1.5"/>
-  <text x="662" y="98" fill="#f0fdfa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="14.5" font-weight="700">Codex / GPT（Sol 与 Astra）</text>
-  <text x="662" y="120" fill="#99f6e4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• Sol：代码实现、测试验收与长期实验</text>
-  <text x="662" y="140" fill="#99f6e4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• Astra：前置事实采集与源码级硬漏洞审阅</text>
-  <text x="662" y="160" fill="#5eead4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 红线：不做冗余重设计，不引入过度严格化</text>
+  <rect x="644" y="72" width="288" height="124" rx="12" fill="#072227" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="662" y="98" fill="#f0fdfa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="14.5" font-weight="700">Codex（默认 GPT-6.3 Astra）</text>
+  <text x="662" y="120" fill="#99f6e4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 主力执行、前置采集与硬漏洞审阅</text>
+  <text x="662" y="140" fill="#99f6e4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 500K 超长批量任务按需用 6.2 Sol</text>
+  <text x="662" y="160" fill="#5eead4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• AGENTS.md 源头控篇幅与免责噪声</text>
+  <text x="662" y="180" fill="#5eead4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 红线：不做冗余重设计，不无端收紧</text>
 
   <!-- Right Bottom: Claude -->
-  <rect x="644" y="202" width="288" height="116" rx="12" fill="#1e1338" stroke="#8b5cf6" stroke-width="1.5"/>
-  <text x="662" y="228" fill="#f5f3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="14.5" font-weight="700">Claude（Opus — 低频省额度）</text>
-  <text x="662" y="250" fill="#ddd6fe" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 专注高层架构合理性与抽象洁净度</text>
-  <text x="662" y="270" fill="#ddd6fe" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 输入：聚焦 2–4 个核心权衡的浓缩简报</text>
-  <text x="662" y="290" fill="#c4b5fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 按需触发：先建议、获批后启动、完结释放</text>
+  <rect x="644" y="210" width="288" height="120" rx="12" fill="#1e1338" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="662" y="236" fill="#f5f3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="14.5" font-weight="700">Claude（Opus — 低频省额度）</text>
+  <text x="662" y="258" fill="#ddd6fe" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 专注高层架构合理性与抽象洁净度</text>
+  <text x="662" y="278" fill="#ddd6fe" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 输入：聚焦 2–4 个核心权衡的短简报</text>
+  <text x="662" y="298" fill="#c4b5fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">• 按需触发：先建议、获批后启动、完结释放</text>
 
   <!-- Footer -->
-  <text x="480" y="346" text-anchor="middle" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">每个模块同时提供两种轻量形态：GEMINI.md / AGENTS.md 常驻规则片段 + 单文件独立 SKILL.md（中英双语）</text>
+  <text x="480" y="358" text-anchor="middle" fill="#64748b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'PingFang SC', sans-serif" font-size="11.5">一套零依赖 CLI 管理全部四层：Codex AGENTS 片段 · GEMINI.md 常驻规则 · AGY hooks.json 近因守护 · 按需 Skill 模板库（中英双语）</text>
 </svg>

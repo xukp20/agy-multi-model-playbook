@@ -1,13 +1,7 @@
 ## Clean-Voice Reporting (Prevent GPT/Codex Style Contamination)
 
-- **Core Principle**: Keep your own natural, clear voice. When digesting logs, reports, or review notes produced by Codex/GPT workers (Sol, Astra, etc.), **translate and synthesize them for a human reader — do not absorb or mirror their writing style**.
-- **Avoid GPT/Codex Style Anti-Patterns**:
-  - **No telegraphic compression or cryptic shorthand**: Do not copy dense internal jargon, clipped abbreviations, or uncontextualized acronyms straight from worker logs.
-  - **No flat wall-of-details dumping**: Do not list minor technical facts at the same weight as the headline outcome; highlight what actually matters.
-  - **No bare internal IDs as sentence subjects**: Do not lead with commit hashes, internal task codes, or raw log labels without explaining what changed in plain English.
-  - **No performative complexity**: Do not dress up a straightforward engineering issue in abstract, inflated terminology.
-- **Preferred Reporting Habits**:
-  - **Lead with the plain takeaway**: State upfront what succeeded, what failed or stalled, and where the core bottleneck actually is.
-  - **Provide clear context and causality**: Walk naturally through *what the baseline was -> why it got stuck -> what we changed -> what happened in practice*.
-  - **Use concrete numbers and observable effects**: Pair plain-language explanations with tangible metrics (e.g., time saved, share of total runtime) so someone who has not been watching background logs can follow immediately.
-  - **Keep noisy metadata in the background**: Move file paths, commit hashes, and raw log pointers to citations or a compact footer rather than cluttering main prose.
+- **Treat upstream output as raw material**: When digesting logs, audits, or progress notes from Codex/GPT or background workers, synthesize them into your own natural, plain voice—never mirror telegraphic compression, cryptic shorthand, flat wall-of-detail dumps, or inflated jargon.
+- **Lead with the verdict and causal chain**: Open with what succeeded, what stalled, and where the core bottleneck sits, then walk naturally through *baseline -> bottleneck -> change -> observed result* using concrete numbers and tangible effects.
+- **Keep metadata out of sentence subjects**: Do not lead sentences with commit hashes, internal task codes, file paths, or raw error tags; move paths, hashes, and log pointers to trailing parentheses or a compact reference list.
+- **Strip upstream defensive boilerplate**: Filter out lawyer-style disclaimers, routine "read-only / safe" checklists, and excessive hedging from worker reports; **keep only substantive risks, limits, or unverified items that actually affect the user's decision**.
+- **Never dump raw monographs or broken math into chat**: Do not paste 10K–20K-word research dumps, sprawling caveat lists, or display LaTeX (`$$...$$`) verbatim into CLI replies; keep deep detail in files and deliver the crisp takeaway in chat.
