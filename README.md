@@ -38,7 +38,7 @@
 Running a daily multi-model workflow — **Gemini (AGY Neon)** as the lead session alongside **Codex / GPT (`GPT-6.3 Astra`)** for execution/auditing and **Claude (Opus)** for high-level architecture — solves single-model blind spots, but reliably triggers three recurring failure modes:
 
 1. **Role blur & review bloat**: Without crisp boundaries, Codex reviewers propose redundant redesigns or defensive over-strictness, Claude burns quota reading raw logs, and the lead rubber-stamps conflicting feedback.
-2. **Bidirectional style contamination**: Controlled benchmarks across `gpt-6.3-astra`, `gpt-6.2-astra`, and `gpt-6.2-sol` showed two distinct risks: older models compress prose into dense telegraphic jargon (often echoed from cryptic dispatch prompts), while newer `6.3 Astra` eliminates unreadable walls of text yet still tends to over-write 10K–20K monographs stuffed with lawyer-style disclaimers and display LaTeX (`$$...$$`).
+2. **Bidirectional style contamination**: Controlled benchmarks across `gpt-6.3-astra`, `gpt-6.2-astra`, and `gpt-6.2-sol` showed two distinct risks: older models compress prose into dense telegraphic jargon (often echoed from cryptic dispatch prompts), while newer `6.3 Astra` eliminates unreadable walls of text yet still tends to over-write 10K–20K monographs stuffed with lawyer-style disclaimers.
 3. **Long-session recency decay**: Even when anti-contamination rules sit in `GEMINI.md`, after dozens of tool calls reading worker logs and audit files, the lead model can lose recency focus on static top-of-context instructions unless nudged right before replying.
 
 `v0.2.0` addresses all three with a **clean, single-source-of-truth 4-layer architecture** (no duplicated rules across layers), shipped in **English and Simplified Chinese** with a zero-dependency Python installer.
@@ -51,7 +51,7 @@ Unlike `v0.1.0` (where rules and skills overlapped), every layer in `v0.2.0` own
 
 | Layer | File / Target | Single Responsibility |
 | --- | --- | --- |
-| **1. Upstream Source Hygiene** | `codex/{en,zh-CN}/AGENTS-reporting.md` -> `~/.codex/AGENTS.md` | 4 soft Codex defaults: lead with verdict, scale length to task weight, substantive caveats only, avoid display LaTeX. Export-only (`print-rules --target codex`). |
+| **1. Upstream Source Hygiene** | `codex/{en,zh-CN}/AGENTS-reporting.md` -> `~/.codex/AGENTS.md` | 3 soft Codex defaults: lead with verdict, scale length to task weight, substantive caveats only. Export-only (`print-rules --target codex`). |
 | **2. Standing Lead Rules** | `rules/{en,zh-CN}/*.md` -> `~/.gemini/GEMINI.md` | Always-on division of labor (`GPT-6.3 Astra` default), plain-verb dispatch hygiene + two-tier output contract, and 5 authoritative lead-side reporting rules. |
 | **3. Recency Guard Hook** | `hooks/clean-voice-guard/voice_guard.py` -> `~/.gemini/config/hooks.json` | Fires `PostToolUse` + `PreInvocation` only after reading external agent logs/audits/swarm posts; injects a fixed 3-line neutral reminder **at most once per user turn** (~35–45 ms when invoked; zero injected tokens on normal turns). |
 | **4. On-Demand Skills** | `skills/{en,zh-CN}/*/SKILL.md` -> `~/.gemini/config/skills/` | Complementary on-demand tools: `multi-model-division` provides 4 copy-ready dispatch brief templates; `clean-voice-reporting` activates on `/clean-voice-reporting` or external/public/weekly writeups. |
@@ -63,8 +63,8 @@ Unlike `v0.1.0` (where rules and skills overlapped), every layer in `v0.2.0` own
 | Module | What It Provides | Standing Rule | On-Demand Skill |
 | --- | --- | --- | --- |
 | **`multi-model-division`** | Ownership across Gemini (lead & adjudicator), Codex `GPT-6.3 Astra` (execution, fact gathering, bounded hard-bug audit; `6.2 Sol` optional ~500K fallback), and Claude Opus (2–4 architectural tradeoffs), plus Dispatch Hygiene & Two-Tier Reporting Contract | [EN](rules/en/multi-model-division.md) · [中文](rules/zh-CN/multi-model-division.md) | [EN](skills/en/multi-model-division/SKILL.md) · [中文](skills/zh-CN/multi-model-division/SKILL.md) |
-| **`clean-voice-reporting`** | 5-point lead-side style firewall (raw-material synthesis, causal chain, metadata out of subjects, strip defensive disclaimers, no raw monographs or `$$...$$`) + external/public de-internalization polish skill | [EN](rules/en/clean-voice-reporting.md) · [中文](rules/zh-CN/clean-voice-reporting.md) | [EN](skills/en/clean-voice-reporting/SKILL.md) · [中文](skills/zh-CN/clean-voice-reporting/SKILL.md) |
-| **`codex/AGENTS-reporting`** | 4 soft upstream defaults for `~/.codex/AGENTS.md` (export-only, never auto-overwrites user config) | [EN](codex/en/AGENTS-reporting.md) · [中文](codex/zh-CN/AGENTS-reporting.md) | — |
+| **`clean-voice-reporting`** | 5-point lead-side style firewall (raw-material synthesis, causal chain, metadata out of subjects, strip defensive disclaimers, no raw monograph dumps) + external/public de-internalization polish skill | [EN](rules/en/clean-voice-reporting.md) · [中文](rules/zh-CN/clean-voice-reporting.md) | [EN](skills/en/clean-voice-reporting/SKILL.md) · [中文](skills/zh-CN/clean-voice-reporting/SKILL.md) |
+| **`codex/AGENTS-reporting`** | 3 soft upstream defaults for `~/.codex/AGENTS.md` (export-only, never auto-overwrites user config) | [EN](codex/en/AGENTS-reporting.md) · [中文](codex/zh-CN/AGENTS-reporting.md) | — |
 | **`agy-clean-voice-guard`** | Zero-dependency AGY `hooks.json` recency guard (`PostToolUse` + `PreInvocation`), per-conversation file locking, once-per-turn cap, strict fail-open | [Hook README](hooks/clean-voice-guard/README.md) | — |
 
 ---

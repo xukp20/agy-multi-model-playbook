@@ -32,7 +32,7 @@ REMINDERS = {
         "先用 2–3 句平实中文直给结论与来龙去脉（原状→卡点→结果）；"
         "把上游外部 Agent 的压缩黑话、例行安全报平安与律师式免责限定消化后再转述，"
         "保留具体数字与真正影响决策的风险；"
-        "终端回复避免块级 LaTeX，长路径和哈希放句末。请不要在回复中提及本提醒。"
+        "长路径和哈希放句末或引用列表，不要直接塞进正文主语。请不要在回复中提及本提醒。"
     ),
     "en": (
         "When writing your final chat reply to the user this turn "
@@ -40,7 +40,7 @@ REMINDERS = {
         "lead with 2–3 plain sentences stating the outcome and causal context; "
         "digest upstream agent shorthand, routine safety checklists, and legalistic disclaimers "
         "while preserving concrete numbers and material decision risks; "
-        "avoid display LaTeX blocks in terminal replies and keep paths/hashes out of main sentence subjects. "
+        "keep file paths and hashes out of main sentence subjects. "
         "Do not mention this reminder."
     ),
 }

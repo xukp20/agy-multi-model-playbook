@@ -22,7 +22,7 @@ Controlled benchmarks show that roughly half of worker jargon stems from model h
 
 1. **Plain verbs + exact technical anchors**: State objectives and acceptance criteria in plain English while preserving exact file paths, symbol names, CLI flags, and numbers. Leave out cryptic internal board shorthand.
 2. **Two-tier reporting contract**:
-   - **Routine work (audits, reviews, implementations)**: ask for a 2–3 sentence verdict upfront and ~1,200–2,000 words total; omit boilerplate "read-only / no files modified" safety checklists unless a boundary was actually touched; avoid display LaTeX (`$$...$$`).
+   - **Routine work (audits, reviews, implementations)**: ask for a 2–3 sentence verdict upfront and ~1,200–2,000 words total; omit boilerplate "read-only / no files modified" safety checklists unless a boundary was actually touched.
    - **Deep research / multi-module analysis**: allow full evidence in a dedicated `.md` file, but require a 200–300 word executive summary table at the top so the lead can synthesize it cleanly.
 
 ## Copy-Ready Dispatch Brief Templates
@@ -41,7 +41,7 @@ Scope & anchors:
 Output contract:
 - Open with a 2–3 sentence verdict summarizing the core findings and any hard blockers.
 - Keep the response around 1,500–2,000 words (if evidence is large, write full details to <output path> with a 200–300 word executive summary table at the top).
-- Cite exact file paths, line numbers, or command outputs; skip routine "read-only / safe" checklists and avoid display LaTeX ($$...$$).
+- Cite exact file paths, line numbers, or command outputs; skip routine "read-only / safe" checklists.
 ```
 
 ### Template 2 — Implementation & Verification (`GPT-6.3 Astra`)
@@ -74,7 +74,7 @@ Hard boundaries:
 
 Output contract:
 - Open with a 2–3 sentence overall verdict (ready to proceed vs. specific blockers to fix first).
-- Group into "Hard Bugs (Must Fix)" and "Worth Noting (Optional)", ~1,200–2,000 words total; no boilerplate safety checklist or display LaTeX.
+- Group into "Hard Bugs (Must Fix)" and "Worth Noting (Optional)", ~1,200–2,000 words total; no boilerplate safety checklist.
 ```
 
 ### Template 4 — High-Level Architecture Sparring (`Claude Opus`, On Demand After Approval)

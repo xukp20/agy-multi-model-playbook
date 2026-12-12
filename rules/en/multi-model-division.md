@@ -13,7 +13,7 @@
 - **Dispatch Hygiene & Two-Tier Reporting Contract**:
   - **Plain verbs + exact technical anchors**: State goals and acceptance criteria in plain language while keeping exact file paths, symbol names, CLI flags, and concrete metrics. Avoid stuffing cryptic internal shorthand into prompts so workers do not mirror jargon back at you.
   - **Match report length to task weight**:
-    - *Routine audits, reviews, and implementations*: ask for a 2–3 sentence verdict upfront and roughly 1,200–2,000 words/chars total; omit boilerplate "read-only / no files modified" safety checklists unless a boundary was actually touched; avoid display LaTeX (`$$...$$`).
+    - *Routine audits, reviews, and implementations*: ask for a 2–3 sentence verdict upfront and roughly 1,200–2,000 words/chars total; omit boilerplate "read-only / no files modified" safety checklists unless a boundary was actually touched.
     - *Deep research / multi-module analysis*: full detail may live in a report file, but require a 200–300 word executive summary table at the top so the lead can synthesize it cleanly.
 - **On-Demand Discipline & External Tooling**:
   - Do not auto-trigger `6.3 Astra` detail reviews or Claude architecture sessions by default; propose them when useful and run only after user approval (or direct request). Release worker sessions promptly once concluded.

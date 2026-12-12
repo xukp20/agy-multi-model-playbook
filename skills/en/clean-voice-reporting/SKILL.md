@@ -22,7 +22,7 @@ Routine anti-contamination during day-to-day chat is already covered by `GEMINI.
 | **Missing context** | Jumping straight into diffs/metrics without stating the baseline or goal | Give a 1-sentence setup of what the problem was before the change |
 | **IDs as subjects** | "Merged `e3b2699` to unblock `W4-B` / `P2-A` parity check" | Make the real effect the subject; put hashes/codes in parentheses or links |
 | **Defensive disclaimers & boilerplate** | Repeated "read-only / no files modified" safety checklists or lawyer-style hedging | Strip boilerplate; **keep only substantive risks or unknowns that affect decisions** |
-| **Monograph dumps & broken math** | Pasting 20K-word worker essays, `$$...$$` display LaTeX, or wide tables into chat | Distill into scannable sections, compact tables (<= 4 cols), and single-line inline math |
+| **Monograph & wide-table dumps** | Pasting 20K-word worker essays or sprawling multi-column tables verbatim into chat | Distill into scannable sections and compact tables (<= 4 cols) |
 
 ## Guidelines for High-Stakes & External Writeups
 
@@ -48,5 +48,5 @@ Routine anti-contamination during day-to-day chat is already covered by `GEMINI.
 
 1. Could a reader who has neither watched background logs nor memorized repo jargon grasp the headline immediately?
 2. Did any cryptic shorthand, bare commit hash, or internal code slip into sentence subjects?
-3. Are routine safety checklists, lawyer-style disclaimers, dense walls of text, and display LaTeX (`$$...$$`) completely cleaned out?
+3. Are routine safety checklists, lawyer-style disclaimers, and dense walls of text completely cleaned out?
 4. Are tables compact (<= 4 columns) and is it obvious what worked, why, and what happens next?
